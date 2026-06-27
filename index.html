@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Josie Le — Business Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#0a0a0a;--white:#fafafa;--mid:#6b6b6b;--light:#f0f0f0;--line:#e0e0e0;--serif:'DM Serif Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'DM Mono',monospace}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 2.5rem;height:52px;background:rgba(250,250,250,0.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav-left{display:flex;gap:2rem}
+.nav-center{font-family:var(--serif);font-size:16px;letter-spacing:-0.02em;text-align:center}
+.nav-right{display:flex;justify-content:flex-end;gap:2rem;align-items:center}
+.nav-link{font-size:11px;letter-spacing:0.09em;text-transform:uppercase;color:var(--mid);text-decoration:none;border:none;background:none;cursor:pointer;font-family:var(--sans);font-weight:400;transition:color 0.12s;white-space:nowrap}
+.nav-link:hover,.nav-link.active{color:var(--black)}
+.nav-cta{font-size:11px;letter-spacing:0.07em;text-transform:uppercase;padding:6px 16px;border:1px solid var(--black);background:transparent;cursor:pointer;font-family:var(--sans);font-weight:400;text-decoration:none;display:inline-block;transition:all 0.15s}
+.nav-cta:hover{background:var(--black);color:var(--white)}
+
+/* HERO — two column */
+.hero{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 52px);border-bottom:1px solid var(--line)}
+.hero-left{padding:3.5rem 3rem 3rem;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line)}
+.hero-right{display:flex;flex-direction:column}
+.hero-photo-wrap{flex:1;overflow:hidden;border-bottom:1px solid var(--line);position:relative;min-height:340px}
+.hero-photo{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:grayscale(100%)}
+.hero-photo-placeholder{width:100%;height:100%;background:var(--light);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.75rem}
+.placeholder-circle{width:80px;height:80px;border-radius:50%;background:#d0d0d0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;color:#888}
+.placeholder-text{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#bbb}
+.hero-right-meta{padding:1.75rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.hero-stat{display:flex;flex-direction:column;gap:2px}
+.hero-stat-num{font-family:var(--serif);font-size:26px;letter-spacing:-0.03em;line-height:1}
+.hero-stat-label{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid)}
+.hero-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;margin-bottom:2rem}
+.hero-name{font-family:var(--serif);font-size:clamp(48px,6.5vw,88px);line-height:0.93;letter-spacing:-0.03em;margin-bottom:2rem}
+.hero-name em{font-style:italic;color:var(--mid)}
+.hero-desc{font-size:16px;line-height:1.75;color:var(--mid);max-width:420px;margin-bottom:2.5rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2.5rem}
+.hero-tag{font-family:var(--mono);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--line);color:var(--mid)}
+.hero-btns{display:flex;gap:10px}
+.btn-dark{font-size:12px;letter-spacing:0.07em;text-transform:uppercase;padding:11px 24px;background:var(--black);color:var(--white);border:none;cursor:pointer;font-family:var(--sans);text-decoration:none;display:inline-block;transition:opacity 0.15s}
+.btn-dark:hover{opacity:0.75}
+.btn-outline{font-size:12px;letter-spacing:0.07em;text-transform:uppercase;padding:11px 24px;background:transparent;color:var(--black);border:1px solid var(--line);cursor:pointer;font-family:var(--sans);text-decoration:none;display:inline-block;transition:border-color 0.15s}
+.btn-outline:hover{border-color:var(--black)}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;border-bottom:1px solid var(--line);height:36px;display:flex;align-items:center;background:var(--black);color:var(--white)}
+.ticker-track{display:flex;gap:0;white-space:nowrap;animation:ticker 22s linear infinite}
+.ticker-item{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;padding:0 2.5rem;border-right:1px solid #333}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION */
+.section{border-bottom:1px solid var(--line)}
+.section-header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;border-bottom:1px solid var(--line)}
+.section-label{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid)}
+.section-count{font-family:var(--mono);font-size:10px;color:var(--mid)}
+
+/* PROJECTS */
+.project-row{display:grid;grid-template-columns:3.5rem 1fr 160px 3rem;align-items:center;gap:0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background 0.1s;cursor:pointer}
+.project-row:hover{background:var(--light)}
+.project-row:last-child{border-bottom:none}
+.project-num{font-family:var(--mono);font-size:10px;color:var(--mid);padding:1.6rem 0 1.6rem 2rem;letter-spacing:0.05em}
+.project-main{padding:1.6rem 1.5rem}
+.project-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0.5rem}
+.project-tag{font-family:var(--mono);font-size:9px;letter-spacing:0.07em;text-transform:uppercase;color:var(--mid);border:1px solid var(--line);padding:2px 7px}
+.project-title{font-family:var(--serif);font-size:19px;letter-spacing:-0.02em;margin-bottom:0.35rem;line-height:1.25}
+.project-desc{font-size:14px;color:var(--mid);line-height:1.7}
+.project-metric-col{padding:1.6rem 1rem;border-left:1px solid var(--line);height:100%;display:flex;flex-direction:column;justify-content:center}
+.project-metric-num{font-family:var(--serif);font-size:22px;letter-spacing:-0.03em;line-height:1}
+.project-metric-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mid);margin-top:3px}
+.project-arrow-col{padding:1.6rem 1rem;border-left:1px solid var(--line);height:100%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--mid);transition:transform 0.15s}
+.project-row:hover .project-arrow-col{transform:translate(2px,-2px);color:var(--black)}
+
+/* ABOUT STRIP — two col */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.about-col{padding:2.5rem;border-right:1px solid var(--line)}
+.about-col:last-child{border-right:none}
+.about-col-label{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);margin-bottom:1.25rem}
+.about-col-text{font-size:15px;line-height:1.8;color:var(--mid)}
+
+/* EXPERIENCE */
+.exp-row{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--line)}
+.exp-row:last-child{border-bottom:none}
+.exp-left{padding:2rem 2rem 2rem 2.5rem;border-right:1px solid var(--line)}
+.exp-company{font-size:15px;font-weight:500;margin-bottom:3px}
+.exp-role-sm{font-size:13px;color:var(--mid);margin-bottom:4px}
+.exp-date{font-family:var(--mono);font-size:10px;color:var(--mid);letter-spacing:0.05em}
+.exp-right{padding:2rem 2rem 2rem 2.5rem}
+.exp-bullets{list-style:none;padding:0;display:flex;flex-direction:column;gap:0.6rem}
+.exp-bullet{font-size:14px;color:var(--mid);line-height:1.75;padding-left:1.25rem;position:relative}
+.exp-bullet::before{content:'—';position:absolute;left:0;color:var(--line)}
+
+/* EDU */
+.edu-row{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--line);align-items:center}
+.edu-row:last-child{border-bottom:none}
+.edu-left{padding:1.75rem 2rem 1.75rem 2.5rem;border-right:1px solid var(--line)}
+.edu-date-sm{font-family:var(--mono);font-size:10px;color:var(--mid);letter-spacing:0.05em}
+.edu-right{padding:1.75rem 2rem 1.75rem 2.5rem}
+.edu-degree{font-family:var(--serif);font-size:18px;letter-spacing:-0.02em;margin-bottom:3px}
+.edu-school{font-size:14px;color:var(--mid)}
+
+/* SKILLS */
+.skills-outer{display:grid;grid-template-columns:repeat(4,1fr)}
+.skill-col{border-right:1px solid var(--line);padding:2rem 1.75rem}
+.skill-col:last-child{border-right:none}
+.skill-col-label{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid var(--line)}
+.skill-list{display:flex;flex-direction:column;gap:0}
+.skill-item{font-size:14px;line-height:1;padding:0.6rem 0;border-bottom:1px solid var(--line);position:relative;transition:padding-left 0.12s}
+.skill-item:last-child{border-bottom:none}
+.skill-item:hover{padding-left:8px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr}
+.contact-left{padding:3rem 2.5rem;border-right:1px solid var(--line)}
+.contact-big{font-family:var(--serif);font-size:clamp(28px,4vw,48px);letter-spacing:-0.03em;line-height:1.1;margin-bottom:1.25rem}
+.contact-big em{font-style:italic;color:var(--mid)}
+.contact-sub{font-size:15px;color:var(--mid);line-height:1.75;max-width:340px}
+.contact-right{padding:3rem 2.5rem}
+.contact-link{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--black);transition:background 0.1s}
+.contact-link:first-child{border-top:1px solid var(--line)}
+.contact-link:hover{padding-left:8px}
+.contact-link-inner{display:flex;flex-direction:column;gap:2px}
+.contact-link-label{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid)}
+.contact-link-val{font-size:14px}
+.contact-arrow{color:var(--mid);font-size:14px;transition:transform 0.12s;flex-shrink:0}
+.contact-link:hover .contact-arrow{transform:translate(2px,-2px);color:var(--black)}
+
+footer{padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center}
+.footer-serif{font-family:var(--serif);font-size:13px}
+.footer-mono{font-family:var(--mono);font-size:10px;color:var(--mid);letter-spacing:0.07em}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{border-right:none;padding:2rem 1.5rem}
+  .hero-right{border-top:1px solid var(--line)}
+  .hero-right-meta{grid-template-columns:repeat(4,1fr)}
+  .skills-outer{grid-template-columns:1fr 1fr}
+  .skill-col:nth-child(2n){border-right:none}
+  .skill-col:nth-child(n+3){border-top:1px solid var(--line)}
+  .project-row{grid-template-columns:2.5rem 1fr 2.5rem}
+  .project-metric-col{display:none}
+  .contact-grid{grid-template-columns:1fr}
+  .contact-left{border-right:none;border-bottom:1px solid var(--line);padding:2rem 1.5rem}
+  .contact-right{padding:2rem 1.5rem}
+  .about-grid{grid-template-columns:1fr}
+  .about-col{border-right:none;border-bottom:1px solid var(--line)}
+  .about-col:last-child{border-bottom:none}
+  .exp-row,.edu-row{grid-template-columns:1fr}
+  .exp-left,.edu-left{border-right:none;border-bottom:1px solid var(--line);padding:1.25rem 1.5rem}
+  .exp-right,.edu-right{padding:1.25rem 1.5rem}
+  nav{padding:0 1.5rem}
+  .nav-left .nav-link{display:none}
+  .section-header{padding:1rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <button class="nav-link" onclick="scroll2('projects')">Work</button>
+    <button class="nav-link" onclick="scroll2('experience')">Experience</button>
+    <button class="nav-link" onclick="scroll2('skills')">Skills</button>
+  </div>
+  <div class="nav-center">Josie Le</div>
+  <div class="nav-right">
+    <a href="josie_cv.pdf" target="_blank" class="nav-link">Resume ↗</a>
+    <a href="mailto:tlvm2003@gmail.com" class="nav-cta">Hire me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-eyebrow">Available for grad roles · Sydney, AU · 2026</div>
+      <h1 class="hero-name">Josie<br><em>Le.</em></h1>
+      <p class="hero-desc">Business Analytics & Psychology graduate. I build ML pipelines, BI dashboards and data models that turn messy datasets into decisions that hold up under scrutiny.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Python</span><span class="hero-tag">R</span><span class="hero-tag">SQL</span><span class="hero-tag">Power BI</span><span class="hero-tag">Machine Learning</span><span class="hero-tag">Tableau</span>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" onclick="scroll2('projects');return false;" class="btn-dark">View work</a>
+      <a href="josie_cv.pdf" target="_blank" class="btn-outline">Download CV</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <!-- SWAP: replace the div below with <img src="images/headshot.jpg" alt="Josie Le" class="hero-photo"/> -->
+      <div class="hero-photo-placeholder">
+        <div class="placeholder-circle">JL</div>
+        <span class="placeholder-text">Replace with headshot.jpg</span>
+      </div>
+    </div>
+    <div class="hero-right-meta">
+      <div class="hero-stat"><span class="hero-stat-num">96%</span><span class="hero-stat-label">Best model accuracy</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">5</span><span class="hero-stat-label">Projects</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">2</span><span class="hero-stat-label">Degrees</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">1yr</span><span class="hero-stat-label">Industry exp.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker">
+    <span class="ticker-item">Python</span><span class="ticker-item">Machine Learning</span><span class="ticker-item">Power BI</span><span class="ticker-item">R</span><span class="ticker-item">SQL</span><span class="ticker-item">K-Means++</span><span class="ticker-item">Random Forest</span><span class="ticker-item">Gradient Boosting</span><span class="ticker-item">Tableau</span><span class="ticker-item">EDA</span><span class="ticker-item">Hypothesis Testing</span><span class="ticker-item">RFM Analysis</span><span class="ticker-item">scikit-learn</span><span class="ticker-item">ggplot2</span><span class="ticker-item">Supply Chain Analytics</span><span class="ticker-item">Python</span><span class="ticker-item">Machine Learning</span><span class="ticker-item">Power BI</span><span class="ticker-item">R</span><span class="ticker-item">SQL</span><span class="ticker-item">K-Means++</span><span class="ticker-item">Random Forest</span><span class="ticker-item">Gradient Boosting</span><span class="ticker-item">Tableau</span><span class="ticker-item">EDA</span><span class="ticker-item">Hypothesis Testing</span><span class="ticker-item">RFM Analysis</span><span class="ticker-item">scikit-learn</span><span class="ticker-item">ggplot2</span><span class="ticker-item">Supply Chain Analytics</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-grid">
+  <div class="about-col">
+    <div class="about-col-label">About</div>
+    <div class="about-col-text">Final-year dual-degree student at Macquarie University, completing a Bachelor of Psychology and Bachelor of Commerce with a major in Business Analytics. Starting a Master of Commerce in Finance at the University of Sydney in 2026.</div>
+  </div>
+  <div class="about-col">
+    <div class="about-col-label">What I do</div>
+    <div class="about-col-text">I work across the full analytics stack — from cleaning and wrangling raw data to building supervised ML models, designing BI dashboards, and communicating findings to non-technical stakeholders. My psychology background makes me better at understanding the human side of data problems.</div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+  <div class="section-header">
+    <span class="section-label">Selected work</span>
+    <span class="section-count">05 projects</span>
+  </div>
+
+  <a href="projects.html#p1" class="project-row">
+    <span class="project-num">01</span>
+    <div class="project-main">
+      <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">scikit-learn</span><span class="project-tag">Machine learning</span></div>
+      <div class="project-title">Airbnb price prediction</div>
+      <div class="project-desc">End-to-end ML pipeline on 10,000 listings. Feature engineering, outlier removal, encoding. Benchmarked Random Forest vs Gradient Boosting with GridSearchCV — selected on RMSE and R² against 3,000-record hold-out.</div>
+    </div>
+    <div class="project-metric-col"><div class="project-metric-num">96%</div><div class="project-metric-lbl">Accuracy</div></div>
+    <div class="project-arrow-col">↗</div>
+  </a>
+
+  <a href="projects.html#p3" class="project-row">
+    <span class="project-num">02</span>
+    <div class="project-main">
+      <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">K-Means++</span><span class="project-tag">Clustering</span></div>
+      <div class="project-title">Gym member segmentation</div>
+      <div class="project-desc">K-Means++ vs Agglomerative Clustering on 2,000 members. Elbow Method + Silhouette Analysis for cluster validation. Produced 3 named customer personas with targeted marketing strategies.</div>
+    </div>
+    <div class="project-metric-col"><div class="project-metric-num">2K</div><div class="project-metric-lbl">Members</div></div>
+    <div class="project-arrow-col">↗</div>
+  </a>
+
+  <a href="projects.html#p4" class="project-row">
+    <span class="project-num">03</span>
+    <div class="project-main">
+      <div class="project-tags"><span class="project-tag">R</span><span class="project-tag">ggplot2</span><span class="project-tag">Statistical analysis</span></div>
+      <div class="project-title">Sydney crime pattern analysis</div>
+      <div class="project-desc">Hierarchical clustering and K-Means on NSW crime data across 22 premises types. Euclidean, Manhattan and Chebyshev distance analysis. Correlation matrix: SO–DVRA pair at r = 0.991.</div>
+    </div>
+    <div class="project-metric-col"><div class="project-metric-num">22</div><div class="project-metric-lbl">Premises types</div></div>
+    <div class="project-arrow-col">↗</div>
+  </a>
+
+  <a href="projects.html#p4" class="project-row">
+    <span class="project-num">04</span>
+    <div class="project-main">
+      <div class="project-tags"><span class="project-tag">Power BI</span><span class="project-tag">RFM analysis</span><span class="project-tag">Hypothesis testing</span></div>
+      <div class="project-title">Marketing analytics dashboard</div>
+      <div class="project-desc">Two interactive Power BI dashboards across 10,000+ data points. RFM segmentation to surface high-value customer profiles. Hypothesis testing to validate campaign performance differences.</div>
+    </div>
+    <div class="project-metric-col"><div class="project-metric-num">10K+</div><div class="project-metric-lbl">Data points</div></div>
+    <div class="project-arrow-col">↗</div>
+  </a>
+
+  <a href="projects.html#p5" class="project-row">
+    <span class="project-num">05</span>
+    <div class="project-main">
+      <div class="project-tags"><span class="project-tag">BPMN</span><span class="project-tag">ERD</span><span class="project-tag">Systems design</span></div>
+      <div class="project-title">FIFA 2022 integrated ticketing system</div>
+      <div class="project-desc">Information system design for ticket sales, transport and accommodation for millions of attendees. Normalised ERD with BPMN — payment retry logic, availability checks, 24-hour confirmation rules.</div>
+    </div>
+    <div class="project-metric-col"><div class="project-metric-num">—</div><div class="project-metric-lbl">Systems design</div></div>
+    <div class="project-arrow-col">↗</div>
+  </a>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section" id="experience">
+  <div class="section-header">
+    <span class="section-label">Experience</span>
+    <span class="section-count">01 role</span>
+  </div>
+  <div class="exp-row">
+    <div class="exp-left">
+      <div class="exp-company">Clarins Australia</div>
+      <div class="exp-role-sm">Supply Chain Analyst Intern</div>
+      <div class="exp-date">May 2024 — Dec 2024</div>
+    </div>
+    <div class="exp-right">
+      <ul class="exp-bullets">
+        <li class="exp-bullet">Engineered automated reporting pipelines in Excel — VLOOKUP, advanced pivot tables — improving accuracy by 35% across 3 supply chain metrics.</li>
+        <li class="exp-bullet">Built Power BI dashboards consolidating data from 4 business units, giving senior management real-time AU/NZ supply chain visibility.</li>
+        <li class="exp-bullet">Data wrangling and quality audits on 1,000+ order records; resolved discrepancies that improved inventory forecasting accuracy by 25%.</li>
+        <li class="exp-bullet">Standardised data collection frameworks across cross-functional teams, enabling faster evidence-based decision-making.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-label">Education</span>
+    <span class="section-count">02 degrees</span>
+  </div>
+  <div class="edu-row">
+    <div class="edu-left"><div class="edu-date-sm">2026 — 2027</div></div>
+    <div class="edu-right">
+      <div class="edu-degree">Master of Commerce (Finance)</div>
+      <div class="edu-school">The University of Sydney</div>
+    </div>
+  </div>
+  <div class="edu-row">
+    <div class="edu-left"><div class="edu-date-sm">2022 — 2026</div></div>
+    <div class="edu-right">
+      <div class="edu-degree">Bachelor of Psychology &amp; Bachelor of Commerce</div>
+      <div class="edu-school">Macquarie University — Psychology &amp; Business Analytics</div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section" id="skills">
+  <div class="section-header">
+    <span class="section-label">Skills</span>
+    <span class="section-count">04 areas</span>
+  </div>
+  <div class="skills-outer">
+    <div class="skill-col">
+      <div class="skill-col-label">Programming &amp; query</div>
+      <div class="skill-list">
+        <span class="skill-item">Python</span>
+        <span class="skill-item">R</span>
+        <span class="skill-item">SQL</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-label">Machine learning &amp; stats</div>
+      <div class="skill-list">
+        <span class="skill-item">scikit-learn</span>
+        <span class="skill-item">K-Means++ / Agglomerative</span>
+        <span class="skill-item">Random Forest</span>
+        <span class="skill-item">Gradient Boosting</span>
+        <span class="skill-item">Regression modelling</span>
+        <span class="skill-item">Hypothesis testing</span>
+        <span class="skill-item">GridSearchCV</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-label">Visualisation &amp; BI</div>
+      <div class="skill-list">
+        <span class="skill-item">Power BI</span>
+        <span class="skill-item">Tableau</span>
+        <span class="skill-item">ggplot2</span>
+        <span class="skill-item">Matplotlib</span>
+        <span class="skill-item">Excel (advanced)</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-label">Tools &amp; workflow</div>
+      <div class="skill-list">
+        <span class="skill-item">Jupyter Notebook</span>
+        <span class="skill-item">Git &amp; GitHub</span>
+        <span class="skill-item">pandas &amp; NumPy</span>
+        <span class="skill-item">VS Code</span>
+        <span class="skill-item">BPMN / ERD</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact">
+  <div class="section-header">
+    <span class="section-label">Contact</span>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-left">
+      <div class="contact-big">Let's work<br><em>together.</em></div>
+      <div class="contact-sub">Actively looking for Business Analytics grad roles in Sydney. Open to data analyst, business analyst, and analytics consultant positions.</div>
+    </div>
+    <div class="contact-right">
+      <a href="mailto:tlvm2003@gmail.com" class="contact-link">
+        <div class="contact-link-inner"><span class="contact-link-label">Email</span><span class="contact-link-val">tlvm2003@gmail.com</span></div>
+        <span class="contact-arrow">↗</span>
+      </a>
+      <a href="http://www.linkedin.com/in/thy-le-b1b1bb214" target="_blank" class="contact-link">
+        <div class="contact-link-inner"><span class="contact-link-label">LinkedIn</span><span class="contact-link-val">Josie Le</span></div>
+        <span class="contact-arrow">↗</span>
+      </a>
+      <a href="https://github.com/your-username" target="_blank" class="contact-link">
+        <div class="contact-link-inner"><span class="contact-link-label">GitHub</span><span class="contact-link-val">your-username</span></div>
+        <span class="contact-arrow">↗</span>
+      </a>
+      <a href="josie_cv.pdf" target="_blank" class="contact-link">
+        <div class="contact-link-inner"><span class="contact-link-label">Resume</span><span class="contact-link-val">Download PDF</span></div>
+        <span class="contact-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-serif">Josie Le</span>
+  <span class="footer-mono">© 2026 — Business Analytics Portfolio</span>
+</footer>
+
+<script>
+function scroll2(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+const rows=document.querySelectorAll('.project-row');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>{e.target.style.opacity='1';e.target.style.transform='translateY(0)'},i*50);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.05});
+rows.forEach(r=>{r.style.opacity='0';r.style.transform='translateY(12px)';r.style.transition='opacity 0.35s ease,transform 0.35s ease';obs.observe(r)});
+
+const navLinks=document.querySelectorAll('.nav-link');
+window.addEventListener('scroll',()=>{
+  const ids=['projects','experience','skills','contact'];
+  let cur='';
+  ids.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-70)cur=id});
+  navLinks.forEach(l=>{
+    const t=l.textContent.toLowerCase().replace(' ↗','');
+    l.classList.toggle('active',cur&&t.startsWith(cur.slice(0,4)));
+  });
+});
+</script>
+</body>
+</html>

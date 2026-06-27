@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Projects — Josie Le</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#0a0a0a;--white:#fafafa;--mid:#6b6b6b;--light:#f4f4f2;--line:#e0e0e0;--serif:'DM Serif Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'DM Mono',monospace}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 2.5rem;height:52px;background:rgba(250,250,250,0.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav-left{display:flex;gap:2rem}
+.nav-center{font-family:var(--serif);font-size:16px;letter-spacing:-0.02em;text-align:center;text-decoration:none;color:var(--black)}
+.nav-right{display:flex;justify-content:flex-end;gap:2rem;align-items:center}
+.nav-link{font-size:11px;letter-spacing:0.09em;text-transform:uppercase;color:var(--mid);text-decoration:none;border:none;background:none;cursor:pointer;font-family:var(--sans);font-weight:400;transition:color 0.12s}
+.nav-link:hover,.nav-link.active{color:var(--black)}
+.nav-cta{font-size:11px;letter-spacing:0.07em;text-transform:uppercase;padding:6px 16px;border:1px solid var(--black);background:transparent;cursor:pointer;font-family:var(--sans);font-weight:400;text-decoration:none;display:inline-block;transition:all 0.15s}
+.nav-cta:hover{background:var(--black);color:var(--white)}
+
+.page-wrap{margin-top:52px}
+
+/* PROJECT NAV SIDEBAR */
+.layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 52px)}
+.sidebar{border-right:1px solid var(--line);position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;padding:2rem 0}
+.sidebar-label{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--mid);padding:0 1.75rem;margin-bottom:1rem}
+.sidebar-link{display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.75rem;font-size:13px;color:var(--mid);text-decoration:none;border-left:2px solid transparent;transition:all 0.12s;cursor:pointer;background:none;border-right:none;border-top:none;border-bottom:none;width:100%;font-family:var(--sans);text-align:left}
+.sidebar-link:hover{color:var(--black);background:var(--light)}
+.sidebar-link.active{color:var(--black);border-left-color:var(--black);background:var(--light);font-weight:500}
+.sidebar-num{font-family:var(--mono);font-size:10px;color:var(--mid);flex-shrink:0}
+.sidebar-divider{height:1px;background:var(--line);margin:1rem 1.75rem}
+
+/* CONTENT */
+.content{padding:0}
+
+/* PROJECT SECTION */
+.project-section{border-bottom:1px solid var(--line);scroll-margin-top:52px}
+.project-hero{padding:3rem 3.5rem 2rem;border-bottom:1px solid var(--line)}
+.project-num-label{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);margin-bottom:1rem}
+.project-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);letter-spacing:-0.03em;line-height:1.05;margin-bottom:1rem}
+.project-tagline{font-size:15px;color:var(--mid);line-height:1.7;max-width:620px;margin-bottom:1.75rem}
+.project-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2rem}
+.btn-solid{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;padding:9px 20px;background:var(--black);color:var(--white);border:none;cursor:pointer;font-family:var(--sans);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:opacity 0.15s}
+.btn-solid:hover{opacity:0.75}
+.btn-outline{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;padding:9px 20px;background:transparent;color:var(--black);border:1px solid var(--line);cursor:pointer;font-family:var(--sans);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:border-color 0.15s}
+.btn-outline:hover{border-color:var(--black)}
+
+/* SKILLS HIGHLIGHT BAR */
+.skills-bar{display:flex;flex-wrap:wrap;gap:8px;padding:1.5rem 3.5rem;background:var(--light);border-bottom:1px solid var(--line)}
+.skill-chip{font-family:var(--mono);font-size:10px;letter-spacing:0.07em;text-transform:uppercase;padding:5px 12px;border:1px solid var(--line);background:var(--white);color:var(--black)}
+.skill-chip.primary{background:var(--black);color:var(--white);border-color:var(--black)}
+
+/* PROJECT BODY */
+.project-body{display:grid;grid-template-columns:1fr 300px;gap:0}
+.project-main{padding:2.5rem 3.5rem;border-right:1px solid var(--line)}
+.project-aside{padding:2rem 2rem}
+
+/* CONTENT BLOCKS */
+.block{margin-bottom:2.5rem}
+.block-label{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--mid);margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid var(--line)}
+.block-text{font-size:14px;line-height:1.8;color:#444}
+.block-text+.block-text{margin-top:0.75rem}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:0.5rem}
+.data-table th{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);padding:0.6rem 0.75rem;text-align:left;border-bottom:1px solid var(--line);font-weight:400}
+.data-table td{padding:0.65rem 0.75rem;border-bottom:1px solid var(--line);color:#444;font-size:13px;line-height:1.5}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--light)}
+.td-bold{font-weight:500;color:var(--black)}
+
+/* CODE BLOCK */
+.code-block{background:#0a0a0a;color:#e8e8e8;font-family:var(--mono);font-size:12px;line-height:1.7;padding:1.25rem 1.5rem;overflow-x:auto;margin:0.75rem 0}
+.code-kw{color:#aaa}
+.code-str{color:#ccc}
+.code-cm{color:#555}
+
+/* RESULT HIGHLIGHT */
+.result-box{border:1px solid var(--line);padding:1.25rem 1.5rem;margin:0.75rem 0}
+.result-num{font-family:var(--serif);font-size:36px;letter-spacing:-0.03em;line-height:1;margin-bottom:4px}
+.result-label{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid)}
+
+/* ASIDE */
+.aside-block{margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--line)}
+.aside-block:last-child{border-bottom:none}
+.aside-label{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--mid);margin-bottom:0.75rem}
+.aside-text{font-size:13px;color:#555;line-height:1.7}
+.aside-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:0.4rem}
+.aside-item{font-size:13px;color:#555;padding-left:1rem;position:relative}
+.aside-item::before{content:'—';position:absolute;left:0;color:var(--line)}
+
+/* LEARNING ITEM */
+.learning-item{padding:1rem 0;border-bottom:1px solid var(--line)}
+.learning-item:last-child{border-bottom:none}
+.learning-title{font-size:13px;font-weight:500;margin-bottom:0.25rem}
+.learning-text{font-size:13px;color:var(--mid);line-height:1.65}
+
+/* FOOTER */
+footer{padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+.footer-serif{font-family:var(--serif);font-size:13px}
+.footer-mono{font-family:var(--mono);font-size:10px;color:var(--mid);letter-spacing:0.07em}
+
+@media(max-width:1024px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .project-body{grid-template-columns:1fr}
+  .project-main{border-right:none;padding:2rem 1.5rem}
+  .project-aside{padding:0 1.5rem 2rem}
+  .project-hero{padding:2rem 1.5rem 1.5rem}
+  .skills-bar{padding:1.25rem 1.5rem}
+  nav{padding:0 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="nav-link">← Home</a>
+    <a href="index.html#projects" class="nav-link">All projects</a>
+  </div>
+  <a href="index.html" class="nav-center">Josie Le</a>
+  <div class="nav-right">
+    <a href="josie_cv.pdf" target="_blank" class="nav-link">Resume ↗</a>
+    <a href="mailto:tlvm2003@gmail.com" class="nav-cta">Hire me</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-label">Projects</div>
+  <button class="sidebar-link active" onclick="jumpTo('p1')"><span class="sidebar-num">01</span>Airbnb price prediction</button>
+  <button class="sidebar-link" onclick="jumpTo('p2')"><span class="sidebar-num">02</span>Credit card default</button>
+  <button class="sidebar-link" onclick="jumpTo('p3')"><span class="sidebar-num">03</span>Gym segmentation</button>
+  <button class="sidebar-link" onclick="jumpTo('p4')"><span class="sidebar-num">04</span>Crime pattern analysis</button>
+  <button class="sidebar-link" onclick="jumpTo('p5')"><span class="sidebar-num">05</span>FIFA ticketing system</button>
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-label">Jump to</div>
+  <a href="index.html" class="sidebar-link"><span class="sidebar-num">↖</span>Back to home</a>
+</aside>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- ==================== PROJECT 1 ==================== -->
+<section class="project-section" id="p1">
+  <div class="project-hero">
+    <div class="project-num-label">Project 01 — Machine Learning</div>
+    <h1 class="project-title">Airbnb price<br>prediction</h1>
+    <p class="project-tagline">End-to-end supervised ML pipeline predicting listing prices from 10,000 records — achieving 96% accuracy on a 3,000-record hold-out test set using Gradient Boosting with GridSearchCV tuning.</p>
+    <div class="project-actions">
+      <a href="https://github.com/your-username/airbnb-price-prediction" target="_blank" class="btn-solid">View on GitHub ↗</a>
+      <a href="reports/airbnb_report.pdf" target="_blank" class="btn-outline">Download report ↗</a>
+    </div>
+  </div>
+  <div class="skills-bar">
+    <span class="skill-chip primary">Python</span>
+    <span class="skill-chip primary">scikit-learn</span>
+    <span class="skill-chip primary">GridSearchCV</span>
+    <span class="skill-chip">pandas</span>
+    <span class="skill-chip">NumPy</span>
+    <span class="skill-chip">Feature engineering</span>
+    <span class="skill-chip">Cross-validation</span>
+    <span class="skill-chip">Random Forest</span>
+    <span class="skill-chip">Gradient Boosting</span>
+    <span class="skill-chip">RMSE / R²</span>
+    <span class="skill-chip">matplotlib</span>
+    <span class="skill-chip">seaborn</span>
+  </div>
+  <div class="project-body">
+    <div class="project-main">
+
+      <div class="block">
+        <div class="block-label">Business problem</div>
+        <p class="block-text">Airbnb hosts frequently misprice listings — underpricing leaves revenue on the table, overpricing reduces booking rates. A reliable price prediction model gives hosts data-driven guidance based on listing characteristics, enabling smarter revenue decisions without relying on intuition or manual market research.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Dataset</div>
+        <table class="data-table">
+          <thead><tr><th>Split</th><th>Records</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Training</td><td class="td-bold">7,000</td><td>Model fitting</td></tr>
+            <tr><td>Test (hold-out)</td><td class="td-bold">3,000</td><td>Final evaluation only</td></tr>
+            <tr><td>Total</td><td class="td-bold">10,000</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Data preprocessing & feature engineering</div>
+        <p class="block-text">Raw listing data required substantial preparation before modelling. Missing values were imputed using type-appropriate strategies — mean for continuous features, mode for categoricals. Outliers were removed using IQR-based filtering to prevent extreme values from distorting the loss function during training.</p>
+        <p class="block-text">Categorical variables were encoded using one-hot encoding for nominal features and ordinal encoding where category order carries information. New predictive features were engineered from raw listing attributes — transformations that improved signal quality and contributed meaningfully to final model performance.</p>
+        <div class="code-block"><span class="code-cm"># Type-aware missing value imputation</span>
+df[numeric_cols] = df[numeric_cols].fillna(df[numeric_cols].mean())
+df[cat_cols] = df[cat_cols].fillna(df[cat_cols].mode().iloc[0])
+
+<span class="code-cm"># IQR-based outlier removal</span>
+Q1, Q3 = df['price'].quantile([0.25, 0.75])
+df = df[df['price'].between(Q1 - 1.5*(Q3-Q1), Q3 + 1.5*(Q3-Q1))]</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Model training & benchmarking</div>
+        <p class="block-text">Two ensemble algorithms were trained and benchmarked on the same data split. Random Forest builds many independent decision trees and averages their predictions. Gradient Boosting builds trees sequentially, with each tree correcting the residual errors of the previous — generally more accurate but more sensitive to hyperparameters.</p>
+        <table class="data-table">
+          <thead><tr><th>Model</th><th>Train Accuracy</th><th>Test Accuracy</th><th>Selected</th></tr></thead>
+          <tbody>
+            <tr><td>Random Forest</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td class="td-bold">Gradient Boosting</td><td class="td-bold">—</td><td class="td-bold">96%</td><td class="td-bold">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Hyperparameter tuning</div>
+        <p class="block-text">Gradient Boosting performance is highly sensitive to hyperparameter choices. GridSearchCV was applied to systematically search across combinations of <code>n_estimators</code>, <code>max_depth</code>, <code>learning_rate</code> and <code>min_samples_split</code>, using k-fold cross-validation to evaluate each combination without touching the test set.</p>
+        <div class="code-block"><span class="code-kw">from</span> sklearn.model_selection <span class="code-kw">import</span> GridSearchCV
+
+param_grid = {
+    <span class="code-str">'n_estimators'</span>: [100, 200, 300],
+    <span class="code-str">'max_depth'</span>: [3, 5, 7],
+    <span class="code-str">'learning_rate'</span>: [0.01, 0.05, 0.1],
+    <span class="code-str">'min_samples_split'</span>: [2, 5, 10]
+}
+grid_search = GridSearchCV(gb_model, param_grid, cv=5, scoring=<span class="code-str">'neg_mean_squared_error'</span>)
+grid_search.fit(X_train, y_train)</div>
+        <p class="block-text">Cross-validation is critical here — without it, GridSearchCV would select parameters that overfit the validation fold, producing inflated estimates of test performance.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Key learnings</div>
+        <div class="learning-item"><div class="learning-title">Feature quality > model complexity</div><div class="learning-text">The largest accuracy gains came from thoughtful feature engineering, not from switching algorithms. A well-prepared dataset with a simpler model consistently outperforms a complex model on poor data.</div></div>
+        <div class="learning-item"><div class="learning-title">Cross-validation prevents overconfident results</div><div class="learning-text">Without k-fold CV inside GridSearchCV, parameter selection would overfit the validation split — producing a model that performs well in tuning but poorly on unseen data.</div></div>
+        <div class="learning-item"><div class="learning-title">RMSE is more useful than accuracy for regression</div><div class="learning-text">Accuracy is a classification metric. For price prediction, RMSE tells you the average dollar error in predictions — directly actionable and interpretable for a pricing use case.</div></div>
+      </div>
+
+    </div>
+    <div class="project-aside">
+      <div class="aside-block">
+        <div class="aside-label">Result</div>
+        <div class="result-box"><div class="result-num">96%</div><div class="result-label">Hold-out accuracy</div></div>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Evaluation metrics</div>
+        <ul class="aside-list">
+          <li class="aside-item">RMSE (primary)</li>
+          <li class="aside-item">R² (secondary)</li>
+          <li class="aside-item">k-fold cross-validation</li>
+        </ul>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Pipeline stages</div>
+        <ul class="aside-list">
+          <li class="aside-item">Data loading</li>
+          <li class="aside-item">EDA & visualisation</li>
+          <li class="aside-item">Missing value imputation</li>
+          <li class="aside-item">Outlier removal</li>
+          <li class="aside-item">Feature engineering</li>
+          <li class="aside-item">Encoding</li>
+          <li class="aside-item">Train/test split</li>
+          <li class="aside-item">Model training</li>
+          <li class="aside-item">GridSearchCV tuning</li>
+          <li class="aside-item">Hold-out evaluation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROJECT 2 ==================== -->
+<section class="project-section" id="p2">
+  <div class="project-hero">
+    <div class="project-num-label">Project 02 — Classification</div>
+    <h1 class="project-title">Credit card default<br>prediction</h1>
+    <p class="project-tagline">Binary classification pipeline predicting payment defaults on 10,000 customer records — comparing Logistic Regression vs SVM (RBF kernel), with careful attention to data leakage prevention, stratified splits and type-aware imputation.</p>
+    <div class="project-actions">
+      <a href="https://github.com/your-username/credit-card-default-prediction" target="_blank" class="btn-solid">View on GitHub ↗</a>
+      <a href="reports/credit_card_report.pdf" target="_blank" class="btn-outline">Download report ↗</a>
+    </div>
+  </div>
+  <div class="skills-bar">
+    <span class="skill-chip primary">Python</span>
+    <span class="skill-chip primary">scikit-learn</span>
+    <span class="skill-chip primary">Logistic Regression</span>
+    <span class="skill-chip primary">SVM</span>
+    <span class="skill-chip">pandas</span>
+    <span class="skill-chip">NumPy</span>
+    <span class="skill-chip">StandardScaler</span>
+    <span class="skill-chip">Data imputation</span>
+    <span class="skill-chip">Dummy encoding</span>
+    <span class="skill-chip">Stratified split</span>
+    <span class="skill-chip">Data leakage prevention</span>
+  </div>
+  <div class="project-body">
+    <div class="project-main">
+
+      <div class="block">
+        <div class="block-label">Business problem</div>
+        <p class="block-text">Financial institutions rely on accurate default prediction to manage credit exposure, set appropriate credit limits and reduce losses from non-performing accounts. Traditional scorecards classify clients as credible or not based on demographic and payment history data. This project builds and compares two classification models to support that risk management decision.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Dataset</div>
+        <table class="data-table">
+          <thead><tr><th>Property</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Records</td><td class="td-bold">10,000</td></tr>
+            <tr><td>Train / Test split</td><td class="td-bold">70% / 30% (stratified)</td></tr>
+            <tr><td>Target</td><td><code>default payment next month</code> (0/1)</td></tr>
+            <tr><td>Features</td><td>23 (after ID removal)</td></tr>
+            <tr><td>Numeric variables</td><td>14 (LIMIT_BAL, AGE, BILL_AMT1–6, PAY_AMT1–6)</td></tr>
+            <tr><td>Ordinal variables</td><td>7 (EDUCATION, PAY_0, PAY_2–6)</td></tr>
+            <tr><td>Nominal variables</td><td>3 (SEX, MARRIAGE, target)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Missing value imputation</div>
+        <p class="block-text">Up to 383 missing values were identified per column. Type-appropriate strategies were applied — using the mode for categorical and ordinal variables, and the mean for numeric variables. Applying mean to an ordinal variable (e.g. EDUCATION) would produce fractional categories that have no real-world meaning, making type-aware imputation essential rather than optional.</p>
+        <div class="code-block"><span class="code-cm"># Mode for categorical/ordinal</span>
+<span class="code-kw">for</span> col <span class="code-kw">in</span> categorical_columns:
+    df[col] = df[col].fillna(df[col].mode()[0])
+
+<span class="code-cm"># Mean for numeric</span>
+<span class="code-kw">for</span> col <span class="code-kw">in</span> numeric_columns:
+    df[col] = df[col].fillna(df[col].mean())</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Anomaly detection during EDA</div>
+        <p class="block-text">Careful <code>value_counts()</code> inspection of the MARRIAGE column revealed an undocumented value of <code>0</code> not defined in the codebook (which specified 1=married, 2=single, 3=other). Rather than deleting these observations or treating them as missing — both of which would introduce bias — they were retained and allowed to encode as a separate dummy category <code>MARRIAGE_0</code>.</p>
+        <p class="block-text">Similarly, EDUCATION values <code>{0, 5, 6}</code> were not defined in the codebook and were consolidated into category <code>4</code> (other/unknown) based on contextual analysis. These decisions prevented silent data quality issues from distorting model results.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Data leakage prevention</div>
+        <p class="block-text">StandardScaler was fit on the training data only, then applied separately to the test set. This is a critical but commonly missed step — fitting the scaler on the full dataset leaks test distribution information into training, producing inflated accuracy estimates that will not hold in production.</p>
+        <div class="code-block"><span class="code-kw">from</span> sklearn.preprocessing <span class="code-kw">import</span> StandardScaler
+<span class="code-kw">from</span> sklearn.model_selection <span class="code-kw">import</span> train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=31, stratify=y
+)
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)   <span class="code-cm"># fit + transform on train</span>
+X_test_scaled  = scaler.transform(X_test)         <span class="code-cm"># transform only on test</span></div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Model results</div>
+        <table class="data-table">
+          <thead><tr><th>Model</th><th>Train Accuracy</th><th>Test Accuracy</th><th>Selected</th></tr></thead>
+          <tbody>
+            <tr><td>Logistic Regression</td><td>82.0%</td><td>80.6%</td><td>—</td></tr>
+            <tr><td class="td-bold">SVM (RBF kernel)</td><td class="td-bold">83.0%</td><td class="td-bold">80.9%</td><td class="td-bold">✓</td></tr>
+          </tbody>
+        </table>
+        <p class="block-text" style="margin-top:0.75rem">SVM with RBF kernel is selected. The small gap between train and test accuracy (83.0% → 80.9%) indicates good generalisation. The RBF kernel captures non-linear relationships in payment history and billing data that the linear logistic regression cannot model.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Key learnings</div>
+        <div class="learning-item"><div class="learning-title">Anomalies hide in value_counts()</div><div class="learning-text">The undocumented MARRIAGE=0 values would have silently distorted dummy encoding without careful inspection. EDA is not a formality — it consistently surfaces issues that corrupt downstream models.</div></div>
+        <div class="learning-item"><div class="learning-title">Stratified splits matter in imbalanced classification</div><div class="learning-text">Without <code>stratify=y</code>, random splits can produce a test set with a very different class balance to training — making accuracy figures meaningless and evaluation unreliable.</div></div>
+        <div class="learning-item"><div class="learning-title">Data leakage is silent and deadly</div><div class="learning-text">Fitting a scaler on the full dataset is the most common source of inflated model performance in student and industry projects. The fix is simple; forgetting it is costly.</div></div>
+      </div>
+
+    </div>
+    <div class="project-aside">
+      <div class="aside-block">
+        <div class="aside-label">Best result</div>
+        <div class="result-box"><div class="result-num">80.9%</div><div class="result-label">SVM test accuracy</div></div>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Models compared</div>
+        <ul class="aside-list">
+          <li class="aside-item">Logistic Regression</li>
+          <li class="aside-item">SVM (RBF kernel)</li>
+        </ul>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Key techniques</div>
+        <ul class="aside-list">
+          <li class="aside-item">Type-aware imputation</li>
+          <li class="aside-item">Anomaly detection</li>
+          <li class="aside-item">Dummy encoding</li>
+          <li class="aside-item">Stratified split</li>
+          <li class="aside-item">Leakage prevention</li>
+          <li class="aside-item">Model comparison</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROJECT 3 ==================== -->
+<section class="project-section" id="p3">
+  <div class="project-hero">
+    <div class="project-num-label">Project 03 — Clustering / Unsupervised ML</div>
+    <h1 class="project-title">Gym member<br>segmentation</h1>
+    <p class="project-tagline">Customer segmentation on 2,000 gym members using K-Means++ and Agglomerative Clustering — with Elbow Method and Silhouette Analysis for cluster validation and named personas mapped to targeted marketing strategies.</p>
+    <div class="project-actions">
+      <a href="https://github.com/your-username/gym-customer-segmentation" target="_blank" class="btn-solid">View on GitHub ↗</a>
+      <a href="reports/gym_segmentation_report.pdf" target="_blank" class="btn-outline">Download report ↗</a>
+    </div>
+  </div>
+  <div class="skills-bar">
+    <span class="skill-chip primary">Python</span>
+    <span class="skill-chip primary">K-Means++</span>
+    <span class="skill-chip primary">Agglomerative Clustering</span>
+    <span class="skill-chip primary">Silhouette Analysis</span>
+    <span class="skill-chip">scikit-learn</span>
+    <span class="skill-chip">pandas</span>
+    <span class="skill-chip">StandardScaler</span>
+    <span class="skill-chip">Elbow Method</span>
+    <span class="skill-chip">EDA</span>
+    <span class="skill-chip">matplotlib</span>
+    <span class="skill-chip">seaborn</span>
+  </div>
+  <div class="project-body">
+    <div class="project-main">
+
+      <div class="block">
+        <div class="block-label">Business problem</div>
+        <p class="block-text">A gym chain with 2,000 members is facing increasing competition and declining campaign conversion. Generic marketing is not resonating. The business needs to understand who their customers actually are, segment them meaningfully, and tailor messaging and offers to each group — shifting from broad campaigns to data-driven personalisation.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Exploratory data analysis</div>
+        <table class="data-table">
+          <thead><tr><th>Variable</th><th>Mean</th><th>Std</th><th>Notable finding</th></tr></thead>
+          <tbody>
+            <tr><td>Age</td><td>40.82</td><td>9.46</td><td>Near-normal; mostly middle-aged</td></tr>
+            <tr><td>Income</td><td>$137,516</td><td>$46,184</td><td>Right-skewed; high-income outliers</td></tr>
+            <tr><td>Gender</td><td>0.60</td><td>0.49</td><td>Slightly female-skewed</td></tr>
+            <tr><td>Marital Status</td><td>0.50</td><td>0.50</td><td>Evenly split</td></tr>
+            <tr><td>Settlement Size</td><td>0.83</td><td>0.97</td><td>Majority in small cities</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Feature standardisation</div>
+        <p class="block-text">Age (range: 20–76) and Income (range: $35K–$309K) operate on completely different scales. Without standardisation, income magnitude dominates all distance calculations and clustering reflects income bands rather than meaningful customer profiles.</p>
+        <div class="code-block"><span class="code-kw">from</span> sklearn.preprocessing <span class="code-kw">import</span> StandardScaler
+
+numeric_vars = [<span class="code-str">'Income'</span>, <span class="code-str">'Age'</span>]
+scaler = StandardScaler()
+df[numeric_vars] = scaler.fit_transform(df[numeric_vars])
+<span class="code-cm"># Both now: mean = 0, std = 1</span></div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Cluster count validation</div>
+        <table class="data-table">
+          <thead><tr><th>k</th><th>Silhouette Score</th><th>Assessment</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>0.603</td><td>Highest score but too generalised — not actionable</td></tr>
+            <tr><td class="td-bold">3</td><td class="td-bold">0.539</td><td class="td-bold">Best balance of score and interpretability ✓</td></tr>
+            <tr><td>4</td><td>0.527</td><td>Lowest score; signs of over-segmentation</td></tr>
+          </tbody>
+        </table>
+        <p class="block-text" style="margin-top:0.75rem">The Elbow Method showed no single sharp elbow, confirming that Silhouette Analysis was needed for validation. k=3 was selected — not because it scores highest, but because it produces three distinct, interpretable, and marketable customer segments.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Customer personas — K-Means++ results</div>
+        <table class="data-table">
+          <thead><tr><th>Cluster</th><th>Persona</th><th>Age</th><th>Income</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="td-bold">Youth Drifters</td><td>33.5</td><td>$101,718</td><td>Young single males, high school ed., small cities</td></tr>
+            <tr><td>2</td><td class="td-bold">Established Professionals</td><td>54.1</td><td>$202,481</td><td>Older non-single females, university ed., big cities</td></tr>
+            <tr><td>3</td><td class="td-bold">Balanced Builders</td><td>42.9</td><td>$147,551</td><td>Mid-career non-single females, university ed., big cities</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Marketing recommendations</div>
+        <table class="data-table">
+          <thead><tr><th>Segment</th><th>Strategy</th></tr></thead>
+          <tbody>
+            <tr><td class="td-bold">Youth Drifters</td><td>Casual passes, discount memberships, fitness-confidence campaigns, challenge-based engagement</td></tr>
+            <tr><td class="td-bold">Established Professionals</td><td>Premium plans, health maintenance programs, private bookings, physiotherapy bundles</td></tr>
+            <tr><td class="td-bold">Balanced Builders</td><td>Extended hours, progress tracking, bundled wellness features, affordable results-driven plans</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Key learnings</div>
+        <div class="learning-item"><div class="learning-title">Standardisation fundamentally changes clustering</div><div class="learning-text">The same data produces very different groupings with and without scaling. Neither is automatically correct — the right choice depends on whether you care about absolute values or relative profiles.</div></div>
+        <div class="learning-item"><div class="learning-title">Silhouette Score alone is insufficient</div><div class="learning-text">k=2 has the best score but the least useful segmentation. Interpretability and actionability must be weighed alongside the metric — analytics without business context produces correct but useless answers.</div></div>
+        <div class="learning-item"><div class="learning-title">Two methods validate each other</div><div class="learning-text">Running both K-Means++ and Agglomerative Clustering and comparing outputs validates the segments. Where both methods agree on a grouping, the segmentation is robust — not an artifact of the algorithm.</div></div>
+      </div>
+
+    </div>
+    <div class="project-aside">
+      <div class="aside-block">
+        <div class="aside-label">Dataset</div>
+        <div class="result-box"><div class="result-num">2,000</div><div class="result-label">Gym members</div></div>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Segments found</div>
+        <div class="result-box"><div class="result-num">3</div><div class="result-label">Customer personas</div></div>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Validation methods</div>
+        <ul class="aside-list">
+          <li class="aside-item">Elbow Method</li>
+          <li class="aside-item">Silhouette Analysis (k=2,3,4)</li>
+          <li class="aside-item">K-Means++ vs Agglomerative comparison</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROJECT 4 ==================== -->
+<section class="project-section" id="p4">
+  <div class="project-hero">
+    <div class="project-num-label">Project 04 — Statistical Analysis / R</div>
+    <h1 class="project-title">Sydney crime<br>pattern analysis</h1>
+    <p class="project-tagline">Clustering and statistical modelling on NSW crime data across 22 premises types — using hierarchical clustering, K-Means, three distance metrics and correlation analysis to identify structural crime patterns in R.</p>
+    <div class="project-actions">
+      <a href="https://github.com/your-username/sydney-crime-analysis" target="_blank" class="btn-solid">View on GitHub ↗</a>
+      <a href="reports/crime_analysis_report.pdf" target="_blank" class="btn-outline">Download report ↗</a>
+    </div>
+  </div>
+  <div class="skills-bar">
+    <span class="skill-chip primary">R</span>
+    <span class="skill-chip primary">ggplot2</span>
+    <span class="skill-chip primary">Hierarchical clustering</span>
+    <span class="skill-chip primary">K-Means</span>
+    <span class="skill-chip">tidyverse</span>
+    <span class="skill-chip">GGally</span>
+    <span class="skill-chip">Distance analysis</span>
+    <span class="skill-chip">Correlation matrix</span>
+    <span class="skill-chip">Dendrogram</span>
+    <span class="skill-chip">Standardisation</span>
+    <span class="skill-chip">Data wrangling</span>
+  </div>
+  <div class="project-body">
+    <div class="project-main">
+
+      <div class="block">
+        <div class="block-label">Policy problem</div>
+        <p class="block-text">Law enforcement agencies need to allocate resources efficiently across different premises types. Understanding which locations share similar crime profiles — and which are uniquely high-risk — enables more targeted prevention strategies. This analysis provides a data-driven basis for those decisions, moving beyond simple crime counts to reveal structural patterns.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Dataset</div>
+        <table class="data-table">
+          <thead><tr><th>Property</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Source</td><td>NSW Bureau of Crime Statistics and Research</td></tr>
+            <tr><td>Premises types</td><td class="td-bold">22</td></tr>
+            <tr><td>Crime categories</td><td class="td-bold">9 (DVRA, NDVRA, SO, R, BEND, MVT, SFMV, SFP, MDP)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Distance analysis results</div>
+        <table class="data-table">
+          <thead><tr><th>Metric</th><th>Most similar pair</th><th>Most different pair</th></tr></thead>
+          <tbody>
+            <tr><td>Euclidean</td><td>Firearm ↔ Marine (10.82)</td><td>Firearm ↔ Residential (24,143)</td></tr>
+            <tr><td>Manhattan</td><td>Firearm ↔ Marine (23)</td><td>Firearm ↔ Residential (50,822)</td></tr>
+            <tr><td>Chebyshev</td><td>Firearm ↔ Marine (7)</td><td>Residential ↔ Marine (17,493)</td></tr>
+          </tbody>
+        </table>
+        <p class="block-text" style="margin-top:0.75rem">Residential premises emerge as the most extreme outlier across all three distance metrics — not due to a distinctive crime profile, but because of exceptional absolute crime volume across all categories.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Correlation analysis</div>
+        <div class="code-block">cor(crimes_matrix)
+<span class="code-cm"># Key finding:</span>
+<span class="code-cm"># SO and DVRA: r = 0.991 — near-perfect positive correlation</span>
+<span class="code-cm"># Strongest pair in the entire correlation matrix</span></div>
+        <p class="block-text">Sexual offences and domestic violence related assault are almost perfectly correlated across premises types (r = 0.991) — suggesting a systematic structural relationship that warrants attention in policy contexts, not just in statistics.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Standardisation impact on K-Means</div>
+        <table class="data-table">
+          <thead><tr><th>Approach</th><th>What clustering reflects</th><th>Use case</th></tr></thead>
+          <tbody>
+            <tr><td>Unstandardised</td><td>Absolute crime volume — Residential always isolated</td><td>Resource allocation by volume</td></tr>
+            <tr><td class="td-bold">Standardised</td><td class="td-bold">Crime type profile — more nuanced groupings</td><td class="td-bold">Crime prevention strategy</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Key findings</div>
+        <div class="learning-item"><div class="learning-title">Residential dominates at every k</div><div class="learning-text">Residential premises isolate as their own cluster at k=2, 3 and 4. Its crime volume is so extreme it structurally separates from all other premises — confirming that private homes are where the majority of violent and property crime occurs.</div></div>
+        <div class="learning-item"><div class="learning-title">Outdoor/public spaces have a unique crime profile</div><div class="learning-text">Outdoor/public_place emerges as a distinct cluster at k=3 and k=4, dominated by robbery, vehicle theft and theft from persons — consistent with opportunistic crime in open environments.</div></div>
+        <div class="learning-item"><div class="learning-title">Linkage method changes interpretation</div><div class="learning-text">Complete linkage creates compact, interpretable clusters. Single linkage creates chaining effects where premises are linked in long sequences rather than compact groups — less useful for identifying meaningful crime profiles.</div></div>
+      </div>
+
+    </div>
+    <div class="project-aside">
+      <div class="aside-block">
+        <div class="aside-label">Key finding</div>
+        <div class="result-box"><div class="result-num">0.991</div><div class="result-label">SO–DVRA correlation</div></div>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Premises analysed</div>
+        <div class="result-box"><div class="result-num">22</div><div class="result-label">Premises types</div></div>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Methods used</div>
+        <ul class="aside-list">
+          <li class="aside-item">Euclidean distance</li>
+          <li class="aside-item">Manhattan distance</li>
+          <li class="aside-item">Chebyshev distance</li>
+          <li class="aside-item">Complete linkage hclust</li>
+          <li class="aside-item">Single linkage hclust</li>
+          <li class="aside-item">K-Means (k=2,3,4)</li>
+          <li class="aside-item">Standardised K-Means</li>
+          <li class="aside-item">Correlation matrix</li>
+          <li class="aside-item">ggpairs scatterplot matrix</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROJECT 5 ==================== -->
+<section class="project-section" id="p5">
+  <div class="project-hero">
+    <div class="project-num-label">Project 05 — Systems Design / Business Analysis</div>
+    <h1 class="project-title">FIFA 2022 integrated<br>ticketing system</h1>
+    <p class="project-tagline">Information system design for the FIFA World Cup Qatar 2022 — covering ticket sales, train transport and fan camp accommodation for millions of attendees using BPMN process modelling and normalised relational database design (ERD).</p>
+    <div class="project-actions">
+      <a href="https://github.com/your-username/qatar-ticketing-system" target="_blank" class="btn-solid">View on GitHub ↗</a>
+      <a href="reports/qatar_ticketing_report.pdf" target="_blank" class="btn-outline">Download report ↗</a>
+    </div>
+  </div>
+  <div class="skills-bar">
+    <span class="skill-chip primary">BPMN 2.0</span>
+    <span class="skill-chip primary">ERD</span>
+    <span class="skill-chip primary">Relational database design</span>
+    <span class="skill-chip">Normalisation (3NF)</span>
+    <span class="skill-chip">Requirements analysis</span>
+    <span class="skill-chip">Process modelling</span>
+    <span class="skill-chip">Swim lane diagrams</span>
+    <span class="skill-chip">Business analysis</span>
+    <span class="skill-chip">Systems thinking</span>
+  </div>
+  <div class="project-body">
+    <div class="project-main">
+
+      <div class="block">
+        <div class="block-label">Business problem</div>
+        <p class="block-text">The FIFA World Cup generates millions of ticket transactions across dozens of matches, venues, transport services and fan accommodation facilities. Without an integrated system, bookings operate in silos — creating overbooking risk, payment failures without retry logic, and customers unable to access all required services in a single workflow. The challenge is designing a system that handles all of this reliably at scale.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">System requirements</div>
+        <table class="data-table">
+          <thead><tr><th>Requirement</th><th>Design response</th></tr></thead>
+          <tbody>
+            <tr><td>Real-time inventory</td><td>Database updated at each transaction stage</td></tr>
+            <tr><td>Transport integration</td><td>Train booking auto-linked at ticket purchase</td></tr>
+            <tr><td>Accommodation</td><td>Fan camp booking integrated into same customer journey</td></tr>
+            <tr><td>Payment failure handling</td><td>Retry logic — 3 attempts max before process closes</td></tr>
+            <tr><td>Uncommitted reservations</td><td>24-hour confirmation window — auto-released on timeout</td></tr>
+            <tr><td>Age eligibility</td><td>Checked at entry point before any booking proceeds</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">BPMN process model</div>
+        <p class="block-text">The business process model maps the complete end-to-end customer journey across four swim lanes: Customer, Ticket Administrator, Train Administrator and Government (fan camp management). Key design decisions include:</p>
+        <div class="learning-item"><div class="learning-title">24-hour confirmation rules</div><div class="learning-text">Prevent inventory being held indefinitely by uncommitted customers. Unconfirmed reservations are automatically released, maximising throughput during high-demand periods.</div></div>
+        <div class="learning-item"><div class="learning-title">Payment retry logic (3 attempts max)</div><div class="learning-text">Balances user experience — allowing genuine payment failures to be retried — against fraud risk. After 3 consecutive failures the process closes and inventory is released.</div></div>
+        <div class="learning-item"><div class="learning-title">Automatic transport linkage</div><div class="learning-text">Train availability is checked and allocated at the same time as the game ticket, preventing the scenario where a customer holds a match ticket but has no transport to the venue.</div></div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Database design (ERD)</div>
+        <table class="data-table">
+          <thead><tr><th>Entity</th><th>Primary key</th><th>Key attributes</th></tr></thead>
+          <tbody>
+            <tr><td class="td-bold">CUSTOMER</td><td>Customer_ID</td><td>Name, Date-of-Birth</td></tr>
+            <tr><td class="td-bold">TICKET TYPE</td><td>Game_ID</td><td>Seat-Number, Train_ID, Quantity</td></tr>
+            <tr><td class="td-bold">TRANSACTION</td><td>Customer_ID + Game_ID (composite)</td><td>Links Customer to Ticket Type</td></tr>
+            <tr><td class="td-bold">CAMP</td><td>Camp_ID</td><td>Camp-Capacity</td></tr>
+            <tr><td class="td-bold">PRICE</td><td>Payment_ID</td><td>Amount, Date</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Cardinality relationships</div>
+        <table class="data-table">
+          <thead><tr><th>Relationship</th><th>Cardinality</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr><td>CUSTOMER → TICKET TYPE</td><td>Many-to-many (via TRANSACTION)</td><td>One customer buys multiple ticket types; one type sold to multiple customers</td></tr>
+            <tr><td>CUSTOMER → CAMP</td><td>One-to-many</td><td>One room cannot be simultaneously occupied by two customers</td></tr>
+            <tr><td>TICKET TYPE → PRICE</td><td>One-to-many</td><td>One ticket type can have multiple price points; one price belongs to one type</td></tr>
+          </tbody>
+        </table>
+        <p class="block-text" style="margin-top:0.75rem">The database is normalised to Third Normal Form (3NF) — no partial dependencies, no transitive dependencies. The composite primary key on TRANSACTION enforces the business rule that a customer can only hold one transaction per game, preventing duplicate bookings at the database level.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Key learnings</div>
+        <div class="learning-item"><div class="learning-title">Process modelling reveals hidden complexity</div><div class="learning-text">Drawing the BPMN exposed edge cases — unconfirmed bookings, failed payments after partial completion, train availability checks mid-journey — that would have been missed entirely in a prose requirements document.</div></div>
+        <div class="learning-item"><div class="learning-title">Cardinality is a business decision, not a technical one</div><div class="learning-text">The one-to-many relationship between CUSTOMER and CAMP reflects real operational logic — a camp room cannot be shared — not just a database modelling preference. Understanding the business always comes before the schema.</div></div>
+        <div class="learning-item"><div class="learning-title">Integration must be designed explicitly</div><div class="learning-text">The automatic linkage between game tickets and train tickets must appear in both the BPMN (as a subprocess) and the ERD (via Train_ID in TICKET TYPE). Integration that is assumed rather than designed always fails in implementation.</div></div>
+      </div>
+
+    </div>
+    <div class="project-aside">
+      <div class="aside-block">
+        <div class="aside-label">System scope</div>
+        <ul class="aside-list">
+          <li class="aside-item">Ticket sales</li>
+          <li class="aside-item">Train transport</li>
+          <li class="aside-item">Fan camp accommodation</li>
+          <li class="aside-item">Payment processing</li>
+          <li class="aside-item">Real-time inventory</li>
+        </ul>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Database entities</div>
+        <div class="result-box"><div class="result-num">5</div><div class="result-label">Core entities, 3NF normalised</div></div>
+      </div>
+      <div class="aside-block">
+        <div class="aside-label">Deliverables</div>
+        <ul class="aside-list">
+          <li class="aside-item">BPMN process diagram</li>
+          <li class="aside-item">ERD database design</li>
+          <li class="aside-item">System design report</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end content -->
+</div><!-- end layout -->
+</div><!-- end page-wrap -->
+
+<footer>
+  <span class="footer-serif">Josie Le</span>
+  <span class="footer-mono">© 2026 — Business Analytics Portfolio</span>
+</footer>
+
+<script>
+function jumpTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// Sidebar active state on scroll
+const sections=['p1','p2','p3','p4','p5'];
+const links=document.querySelectorAll('.sidebar-link');
+window.addEventListener('scroll',()=>{
+  let cur='p1';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&window.scrollY>=el.offsetTop-80) cur=id;
+  });
+  links.forEach(l=>{
+    const onclick=l.getAttribute('onclick')||'';
+    l.classList.toggle('active', onclick.includes(cur));
+  });
+});
+</script>
+</body>
+</html>
